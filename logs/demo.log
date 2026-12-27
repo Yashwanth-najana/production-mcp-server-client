@@ -1,0 +1,88 @@
+2026-12-27 18:15:04,102 | INFO | Connecting to AWS DevOps MCP Server...
+2026-12-27 18:15:06,038 | INFO | mcp_server | Starting AWS DevOps MCP Server
+
+
++-----------------------------------------------------------------------------+
+|                                                                             |
+|                                                                             |
+|                        \u2584\u2580\u2580 \u2584\u2580\u2588 \u2588\u2580\u2580 \u2580\u2588\u2580 \u2588\u2580\u2584\u2580\u2588 \u2588\u2580\u2580 \u2588\u2580\u2588                        |
+|                        \u2588\u2580  \u2588\u2580\u2588 \u2584\u2584\u2588  \u2588  \u2588 \u2580 \u2588 \u2588\u2584\u2584 \u2588\u2580\u2580                        |
+|                                                                             |
+|                                                                             |
+|                                                                             |
+|                               FastMCP 4.2.11                                |
+|                            https://gofastmcp.com                            |
+|                                                                             |
+|             \U0001f5a5  Server:      AWS DevOps Knowledge Server, 4.2.11             |
+|             \U0001f680 Deploy free: https://horizon.prefect.io                      |
+|                                                                             |
++-----------------------------------------------------------------------------+
+
+
+[12/27/26 18:15:06] INFO     Starting MCP server 'AWS DevOps   transport.py:295
+                             Knowledge Server' with transport                  
+                             'stdio'                                           
+2026-12-27 18:15:06,621 | INFO | mcp_server | AWS service lookup completed.
+2026-12-27 18:15:06,710 | INFO | mcp_server | Knowledge search completed.
+2026-12-27 18:15:06,717 | INFO | mcp_server | DevOps issue analysis completed.
+
+===================================
+       AWS DEVOPS MCP CLIENT
+===================================
+
+--- CLIENT ROOTS ---
+Root: file:///C:/Users/yaswa/production-mcp-server-client
+
+--- DISCOVERING TOOLS ---
+Tool: search_aws_knowledge
+Tool: get_aws_service_details
+Tool: analyze_devops_issue
+Total tools discovered: 3
+
+--- DISCOVERING RESOURCES ---
+Resource: aws://knowledge/services
+Resource: aws://knowledge/troubleshooting
+Total resources discovered: 2
+
+--- DISCOVERING PROMPTS ---
+Prompt: troubleshoot_aws_issue
+Total prompts discovered: 1
+
+--- TOOL 1: AWS SERVICE DETAILS ---
+EC2 Details:
+{'success': True, 'service': {'id': 'EC2', 'name': 'Amazon EC2', 'category': 'Compute', 'description': 'Amazon Elastic Compute Cloud provides scalable virtual servers in the AWS cloud.', 'common_use_cases': ['Hosting web applications', 'Running backend services', 'Deploying DevOps tools'], 'best_practices': ['Use IAM roles instead of hardcoded credentials', 'Enable CloudWatch monitoring', 'Restrict security group access', 'Use Auto Scaling for variable workloads']}}
+
+--- TOOL 2: SEARCH AWS KNOWLEDGE ---
+Search Results:
+{'success': True, 'query': 'Amazon S3', 'total_results': 1, 'results': [{'type': 'aws_service', 'id': 'S3', 'name': 'Amazon S3', 'description': 'Amazon Simple Storage Service provides scalable object storage.'}]}
+
+--- TOOL 3: ANALYZE DEVOPS ISSUE ---
+Troubleshooting Results:
+{'success': True, 'query': 'CrashLoopBackOff', 'total_matches': 1, 'matches': [{'id': 'EKS_POD_CRASH', 'category': 'Kubernetes', 'issue': 'Kubernetes pod enters CrashLoopBackOff', 'possible_causes': ['Application startup error', 'Incorrect configuration', 'Failed health probes', 'Insufficient memory'], 'solutions': ['Run kubectl logs', 'Run kubectl describe pod', 'Check readiness and liveness probes', 'Review resource requests and limits']}]}
+
+--- ERROR HANDLING TESTS ---
+
+Test 1: Invalid AWS service ID
+Result: {'success': False, 'error': 'AWS service not found.'}
+
+Test 2: Empty search query
+Result: {'success': False, 'error': 'Query must contain 1 to 200 characters.'}
+
+Test 3: Empty troubleshooting query
+Result: {'success': False, 'error': 'Issue query must contain 1 to 200 characters.'}
+
+--- READING AWS SERVICES RESOURCE ---
+AWS Services Resource:
+[TextResourceContents(uri='aws://knowledge/services', mime_type='text/plain', meta=None, text='{\n  "services": [\n    {\n      "id": "EC2",\n      "name": "Amazon EC2",\n      "category": "Compute",\n      "description": "Amazon Elastic Compute Cloud provides scalable virtual servers in the AWS cloud.",\n      "common_use_cases": [\n        "Hosting web applications",\n        "Running backend services",\n        "Deploying DevOps tools"\n      ],\n      "best_practices": [\n        "Use IAM roles instead of hardcoded credentials",\n        "Enable CloudWatch monitoring",\n        "Restrict security group access",\n        "Use Auto Scaling for variable workloads"\n      ]\n    },\n    {\n      "id": "S3",\n      "name": "Amazon S3",\n      "category": "Storage",\n      "description": "Amazon Simple Storage Service provides scalable object storage.",\n      "common_use_cases": [\n        "Application backups",\n        "Static website hosting",\n        "Storing application logs"\n      ],\n      "best_practices": [\n        "Block public access by default",\n        "Enable bucket versioning",\n        "Use encryption at rest",\n        "Apply least-privilege bucket policies"\n      ]\n    },\n    {\n      "id": "EKS",\n      "name": "Amazon EKS",\n      "category": "Containers",\n      "description": "Amazon Elastic Kubernetes Service provides managed Kubernetes clusters.",\n      "common_use_cases": [\n        "Container orchestration",\n        "Microservices deployment",\n        "Scalable application hosting"\n      ],\n      "best_practices": [\n        "Use IAM roles for service accounts or EKS Pod Identity",\n        "Configure resource requests and limits",\n        "Enable cluster logging",\n        "Use network policies where supported"\n      ]\n    },\n    {\n      "id": "IAM",\n      "name": "AWS IAM",\n      "category": "Security",\n      "description": "AWS Identity and Access Management controls access to AWS resources.",\n      "common_use_cases": [\n        "Managing user permissions",\n        "Creating service roles",\n        "Controlling application access"\n      ],\n      "best_practices": [\n        "Follow least-privilege access",\n        "Enable MFA",\n        "Rotate credentials when necessary",\n        "Avoid using root account credentials"\n      ]\n    }\n  ]\n}')]
+
+--- READING TROUBLESHOOTING RESOURCE ---
+Troubleshooting Resource:
+[TextResourceContents(uri='aws://knowledge/troubleshooting', mime_type='text/plain', meta=None, text='{\n  "issues": [\n    {\n      "id": "EC2_CONNECTION_FAILED",\n      "category": "EC2",\n      "issue": "Unable to connect to EC2 instance",\n      "possible_causes": [\n        "Incorrect security group rules",\n        "Incorrect SSH key",\n        "Instance is stopped",\n        "Network ACL blocking traffic"\n      ],\n      "solutions": [\n        "Verify instance state",\n        "Check inbound SSH access",\n        "Verify SSH key permissions",\n        "Review network ACL and routing configuration"\n      ]\n    },\n    {\n      "id": "DOCKER_CONTAINER_FAILED",\n      "category": "Docker",\n      "issue": "Docker container exits unexpectedly",\n      "possible_causes": [\n        "Application startup failure",\n        "Missing environment variables",\n        "Incorrect container configuration",\n        "Insufficient resources"\n      ],\n      "solutions": [\n        "Check container logs",\n        "Validate environment variables",\n        "Inspect container configuration",\n        "Check CPU and memory usage"\n      ]\n    },\n    {\n      "id": "EKS_POD_CRASH",\n      "category": "Kubernetes",\n      "issue": "Kubernetes pod enters CrashLoopBackOff",\n      "possible_causes": [\n        "Application startup error",\n        "Incorrect configuration",\n        "Failed health probes",\n        "Insufficient memory"\n      ],\n      "solutions": [\n        "Run kubectl logs",\n        "Run kubectl describe pod",\n        "Check readiness and liveness probes",\n        "Review resource requests and limits"\n      ]\n    },\n    {\n      "id": "JENKINS_PIPELINE_FAILED",\n      "category": "Jenkins",\n      "issue": "Jenkins CI/CD pipeline fails",\n      "possible_causes": [\n        "Incorrect credentials",\n        "Build dependency failure",\n        "Agent connectivity issues",\n        "Incorrect pipeline configuration"\n      ],\n      "solutions": [\n        "Review Jenkins console output",\n        "Verify Jenkins credentials",\n        "Check agent connectivity",\n        "Validate Jenkinsfile syntax"\n      ]\n    }\n  ]\n}')]
+
+--- RETRIEVING MCP PROMPT ---
+Troubleshooting Prompt:
+meta={'io.modelcontextprotocol/serverInfo': {'name': 'AWS DevOps Knowledge Server', 'version': '4.2.11'}} description='Generate a structured troubleshooting prompt\nfor AWS and DevOps infrastructure issues.' messages=[PromptMessage(role='user', content=TextContent(type='text', text='\nYou are an experienced AWS and DevOps engineer.\n\nInvestigate the following infrastructure issue.\n\nIssue: Kubernetes pod CrashLoopBackOff\n\nEnvironment: Production\n\nUse the available AWS DevOps knowledge resources\nand troubleshooting tools.\n\nFollow this structure:\n\n1. Problem Summary\n2. Possible Root Causes\n3. Investigation Steps\n4. Recommended Solutions\n5. Security Considerations\n6. Prevention and Monitoring\n\nImportant instructions:\n- Do not assume unverified infrastructure details.\n- Never expose credentials or secrets.\n- Recommend safe, least-privilege solutions.\n- Clearly identify any assumptions.\n- Do not execute infrastructure changes without approval.\n', annotations=None, meta=None))] result_type='complete'
+
+===================================
+  MCP CLIENT DEMONSTRATION COMPLETE
+===================================
